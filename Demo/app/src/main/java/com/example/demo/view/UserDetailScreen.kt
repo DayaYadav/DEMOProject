@@ -1,5 +1,6 @@
 package com.example.demo.view
 
+import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,6 +12,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Card
 import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material3.Button
@@ -46,7 +49,8 @@ fun UserDetailScreen(text: String?, viewModel: HomeViewModel, navController: Nav
     val isLoading =viewModel.isLoading.observeAsState()
     val userDetails = viewModel.userLiveData.observeAsState()
 
-    Surface(modifier = Modifier.fillMaxSize().testTag("UserDetailTestTag")) {
+    Surface(modifier = Modifier.fillMaxSize().testTag("UserDetailTestTag")
+        .verticalScroll(rememberScrollState())) {
 
         Column() {
             Box(
@@ -109,7 +113,7 @@ fun UserDetailScreen(text: String?, viewModel: HomeViewModel, navController: Nav
                         ))
                     }
                     Box() {
-                        Column(modifier = Modifier.fillMaxSize().padding(20.dp,5.dp,10.dp,10.dp), verticalArrangement = Arrangement.Top,
+                        Column(modifier = Modifier.fillMaxWidth().padding(20.dp,5.dp,10.dp,10.dp), verticalArrangement = Arrangement.Top,
 
                             horizontalAlignment = Alignment.Start)
                         {
@@ -149,6 +153,8 @@ fun UserDetailScreen(text: String?, viewModel: HomeViewModel, navController: Nav
 
                         }
                     }
+
+                    FlowDemo()
                 }
             }
         }

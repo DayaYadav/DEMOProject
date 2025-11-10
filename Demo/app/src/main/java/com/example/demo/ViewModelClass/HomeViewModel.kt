@@ -7,6 +7,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.demo.model.UserDataResponse
 import com.example.demo.utilClass.RetrofitInstance
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
 import retrofit2.Call
 import retrofit2.Callback
@@ -24,13 +29,28 @@ class HomeViewModel : ViewModel() {
 
     val isLoading: LiveData<Boolean> = _isLoading
 
+  //  private val _numberList = MutableStateFlow<List<Int>>()
     /**
      * Function to launch coroutine to fetch userdata
      */
     fun getUserData() {
         _isLoading.postValue(true)
         viewModelScope.launch {
-            getUserDataDetails()
+         //   getUserDataDetails()
+            produceser().collect {
+                Log.d("TAG--1", "consume: $it" )
+            }
+
+         /*   produceser().collect {
+                Log.d("TAG--2", "consume: $it" )
+            }
+*/        }
+
+        viewModelScope.launch {
+            produceser().collect {
+                delay(2500)
+                Log.d("TAG--2", "consume: $it" )
+            }
         }
     }
 
@@ -58,5 +78,30 @@ class HomeViewModel : ViewModel() {
         }
         )
     }
+
+
+private fun produceserold() : Flow<Int> {
+    var immutableTempList = listOf(1, 2, 3, 4, 5)
+    val tempArrayList = ArrayList<Int>(10)
+    return flow {
+        for (i in immutableTempList) {
+            tempArrayList.add(i)
+            kotlinx.coroutines.delay(1000)
+            emit(i)
+        }
+    }
 }
 
+    fun produceser(): Flow<Int>
+    {
+        val mutableSharedFlow = MutableSharedFlow<Int>()
+        viewModelScope.launch {
+            for (i in 1..10) {
+                delay(1000)
+                mutableSharedFlow.emit(i)
+            }
+        }
+        return mutableSharedFlow
+    }
+
+}

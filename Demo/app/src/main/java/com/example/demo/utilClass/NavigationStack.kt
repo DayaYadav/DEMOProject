@@ -10,6 +10,7 @@ import com.example.demo.view.AllPlantsScreen
 import com.example.demo.view.LoginScreen
 import com.example.demo.view.UserDetailScreen
 import com.example.demo.ViewModelClass.HomeViewModel
+import com.example.demo.view.FlowDemo
 import com.example.demo.view.SplashScreen
 
 /**
@@ -33,6 +34,9 @@ fun NavigationStack(viewModel: HomeViewModel) {
         }
         composable(route = Screen.PlantScreen.route) {
             AllPlantsScreen()
+        }
+        composable(route = Screen.FlowDemoScreen.route) {
+            FlowDemo()
         }
     }
 }
